@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal font-inter text-white;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-cormorant;
+  }
+}
+
+@layer components {
+  /* ========== BUTTONS ========== */
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-gold text-charcoal font-inter font-semibold text-sm tracking-widest uppercase rounded-none transition-all duration-300 hover:bg-gold-light hover:shadow-gold hover:scale-105 active:scale-95 relative overflow-hidden;
+  }
+
+  .btn-gold-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 border border-gold text-gold font-inter font-semibold text-sm tracking-widest uppercase rounded-none transition-all duration-300 hover:bg-gold hover:text-charcoal hover:shadow-gold hover:scale-105 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 border border-white/20 text-white font-inter font-medium text-sm tracking-wider uppercase rounded-none transition-all duration-300 hover:border-gold hover:text-gold;
+  }
+
+  /* ========== NAVBAR ========== */
+  .nav-link {
+    @apply font-inter text-sm font-medium tracking-wider text-white/80 hover:text-gold transition-colors duration-200 uppercase relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 w-0 h-px bg-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* ========== CARDS ========== */
+  .service-card {
+    @apply bg-charcoal-light border border-white/10 p-6 transition-all duration-300 cursor-pointer relative overflow-hidden;
+  }
+
+  .service-card:hover {
+    @apply border-gold/50 shadow-card -translate-y-1;
+  }
+
+  .service-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gold/5 opacity-0 transition-opacity duration-300;
+  }
+
+  .service-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* ========== FORM INPUTS ========== */
+  .form-input-luxury {
+    @apply w-full bg-white/5 border-0 border-b border-white/20 text-white placeholder-white/40 px-4 py-3 font-inter text-sm focus:outline-none focus:border-gold transition-colors duration-200;
+  }
+
+  .form-select-luxury {
+    @apply w-full bg-charcoal-light border border-white/10 text-white px-4 py-3 font-inter text-sm focus:outline-none focus:border-gold transition-colors duration-200 appearance-none cursor-pointer;
+  }
+
+  /* ========== SECTION HEADERS ========== */
+  .section-title {
+    @apply font-cormorant text-4xl md:text-5xl font-light text-white tracking-wide;
+  }
+
+  .section-subtitle {
+    @apply font-inter text-sm tracking-[0.3em] uppercase text-gold;
+  }
+
+  .gold-divider {
+    @apply w-16 h-px bg-gold-gradient mx-auto my-4;
+  }
+
+  /* ========== DROPDOWN ========== */
+  .dropdown-menu {
+    @apply absolute top-full left-0 min-w-[180px] bg-charcoal-light border border-gold/20 shadow-card py-2 z-50 opacity-0 invisible translate-y-2 transition-all duration-200;
+  }
+
+  .dropdown-menu.active {
+    @apply opacity-100 visible translate-y-0;
+  }
+
+  .dropdown-item {
+    @apply block px-5 py-3 font-inter text-xs tracking-widest uppercase text-white/70 hover:text-gold hover:bg-gold/5 transition-all duration-150;
+  }
+
+  /* ========== GOLD LINE ACCENT ========== */
+  .gold-line-left {
+    @apply border-l-2 border-gold pl-4;
+  }
+
+  /* ========== RIPPLE ========== */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-anim 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+  }
+
+  @keyframes ripple-anim {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  /* ========== THEME TOGGLE BUTTON ========== */
+  .theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    background: rgba(197, 160, 89, 0.08);
+    color: #C5A059;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, color 0.25s;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle-btn:hover {
+    border-color: #C5A059;
+    background: rgba(197, 160, 89, 0.18);
+  }
+
+  /* Icon wrapper — fixed size, clips children */
+  .theme-icon-wrapper {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* Each icon: positioned absolutely, transitions in/out */
+  .theme-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+    transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1),
+                transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    pointer-events: none;
+  }
+
+  .theme-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Active icon */
+  .theme-icon.active {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  /* Spinning out icon */
+  .theme-icon.spinning-out {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  /* Label text */
+  .theme-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: none;
+    transition: opacity 0.2s;
+  }
+
+  @media (min-width: 1024px) {
+    .theme-label { display: inline; }
+  }
+}
+
+/* ==============================================================
+   THEME: LIGHT MODE
+   data-theme="light" on <html>
+   ============================================================== */
+[data-theme="light"] body {
+  background-color: #F0EBE0 !important;
+  color: #1A1A1A !important;
+}
+
+[data-theme="light"] .bg-charcoal          { background-color: #F0EBE0 !important; }
+[data-theme="light"] .bg-charcoal-light     { background-color: #FFFFFF !important; }
+[data-theme="light"] .bg-charcoal\/95       { background-color: rgba(240,235,224,0.98) !important; }
+
+[data-theme="light"] .text-white            { color: #1A1A1A !important; }
+[data-theme="light"] .text-white\/80        { color: rgba(26,26,26,0.75) !important; }
+[data-theme="light"] .text-white\/60        { color: rgba(26,26,26,0.6) !important; }
+[data-theme="light"] .text-white\/50        { color: rgba(26,26,26,0.5) !important; }
+[data-theme="light"] .text-white\/40        { color: rgba(26,26,26,0.4) !important; }
+[data-theme="light"] .text-white\/30        { color: rgba(26,26,26,0.3) !important; }
+
+[data-theme="light"] .border-white\/10      { border-color: rgba(26,26,26,0.1) !important; }
+[data-theme="light"] .border-white\/5       { border-color: rgba(26,26,26,0.06) !important; }
+[data-theme="light"] .border-white\/20      { border-color: rgba(26,26,26,0.18) !important; }
+
+[data-theme="light"] .section-title         { color: #1A1A1A !important; }
+
+/* Navbar light */
+[data-theme="light"] #navbar-inner {
+  background: rgba(240,235,224,0.92) !important;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08) !important;
+}
+[data-theme="light"] #main-header #mobile-backdrop {
+  background: rgba(240,235,224,0.97) !important;
+}
+
+/* Nav links light */
+[data-theme="light"] .nav-link              { color: rgba(26,26,26,0.65) !important; }
+[data-theme="light"] .nav-link:hover        { color: #A07840 !important; }
+[data-theme="light"] .nav-link.text-gold    { color: #A07840 !important; }
+
+/* Hamburger bars */
+[data-theme="light"] #ham-1,
+[data-theme="light"] #ham-2,
+[data-theme="light"] #ham-3 { background-color: #1A1A1A !important; }
+
+/* Dropdown light */
+[data-theme="light"] .dropdown-menu         { background-color: #FFFFFF !important; border-color: rgba(160,120,64,0.2) !important; }
+[data-theme="light"] .dropdown-item         { color: rgba(26,26,26,0.65) !important; }
+[data-theme="light"] .dropdown-item:hover   { color: #A07840 !important; background-color: rgba(160,120,64,0.06) !important; }
+
+/* Service cards light */
+[data-theme="light"] .service-card {
+  background-color: #FFFFFF !important;
+  border-color: rgba(26,26,26,0.08) !important;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07) !important;
+}
+[data-theme="light"] .service-card:hover    { border-color: rgba(160,120,64,0.5) !important; }
+
+/* Forms light */
+[data-theme="light"] .form-input-luxury {
+  background: rgba(26,26,26,0.04) !important;
+  border-bottom-color: rgba(26,26,26,0.18) !important;
+  color: #1A1A1A !important;
+}
+[data-theme="light"] .form-input-luxury::placeholder { color: rgba(26,26,26,0.35) !important; }
+[data-theme="light"] .form-select-luxury {
+  background-color: #F9F7F3 !important;
+  border-color: rgba(26,26,26,0.1) !important;
+  color: #1A1A1A !important;
+}
+
+/* Buttons — gold stays gold in light, just slightly deeper */
+[data-theme="light"] .btn-gold              { background-color: #A07840 !important; color: #FFFFFF !important; }
+[data-theme="light"] .btn-gold:hover        { background-color: #C5A059 !important; }
+[data-theme="light"] .btn-gold-outline      { border-color: #A07840 !important; color: #A07840 !important; }
+[data-theme="light"] .btn-ghost             { border-color: rgba(26,26,26,0.2) !important; color: #1A1A1A !important; }
+
+/* Overlay sections light */
+[data-theme="light"] #booking-widget        { background-color: #EAE5D8 !important; border-color: rgba(160,120,64,0.15) !important; }
+[data-theme="light"] #why-us               { background-color: #F9F7F3 !important; border-color: rgba(160,120,64,0.12) !important; }
+[data-theme="light"] footer                { background-color: #F0EBE0 !important; border-color: rgba(160,120,64,0.12) !important; }
+
+/* Theme toggle button light */
+[data-theme="light"] .theme-toggle-btn {
+  border-color: rgba(160,120,64,0.35) !important;
+  background: rgba(160,120,64,0.08) !important;
+  color: #A07840 !important;
+}
+[data-theme="light"] .theme-toggle-btn:hover {
+  border-color: #A07840 !important;
+  background: rgba(160,120,64,0.18) !important;
+}
+
+/* Gold color slightly deeper in light mode */
+[data-theme="light"] .text-gold            { color: #A07840 !important; }
+[data-theme="light"] .border-gold          { border-color: #A07840 !important; }
+[data-theme="light"] .border-gold\/20      { border-color: rgba(160,120,64,0.2) !important; }
+[data-theme="light"] .border-gold\/10      { border-color: rgba(160,120,64,0.1) !important; }
+[data-theme="light"] .bg-gold             { background-color: #A07840 !important; }
+[data-theme="light"] .gold-divider         { background: linear-gradient(135deg, #A07840, #C5A059, #A07840) !important; }
+
+/* Global page transition when theme changes */
+html {
+  transition: background-color 0.45s cubic-bezier(0.4,0,0.2,1),
+              color 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+body, .service-card, #navbar-inner, .dropdown-menu, footer,
+#booking-widget, #why-us, .form-input-luxury, .form-select-luxury {
+  transition: background-color 0.45s cubic-bezier(0.4,0,0.2,1),
+              border-color 0.3s ease,
+              color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
